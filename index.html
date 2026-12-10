@@ -305,6 +305,8 @@ body.light #brand{filter:invert(1) brightness(.2)}body.light #tools button{color
 .chip button[hidden]{display:none!important}
 .chip button{all:unset;cursor:pointer;position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;opacity:0}
 .chip:hover button{opacity:.6}
+body.admin .chip button{opacity:.9}
+#admin-badge{position:fixed;right:18px;bottom:18px;z-index:60;font:700 .75rem var(--sans);background:var(--magenta);color:#fff;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 @keyframes bob{50%{translate:0 -6px}}
 .composer{position:relative;z-index:4;display:flex;gap:10px;align-items:flex-end;max-width:760px;width:100%;margin:0 auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:8px 8px 8px 20px;backdrop-filter:blur(8px)}
 .composer textarea{flex:1;resize:none;background:transparent;border:0;outline:0;color:var(--paper);font:500 1.05rem var(--sans);padding:10px 0;max-height:120px;line-height:1.35}
@@ -859,16 +861,28 @@ $$('.wall').forEach(wall=>{
     delete b.dataset.arm;b.textContent='Vaciar';
     if(!REMOTE){store[w]=[];save();render(wall);return}
     const p=pin||prompt('Vaciar el muro borra los mensajes de todos.\nIngresá el PIN de coordinación:');if(!p)return;
-    try{await api('DELETE',{wall:w,all:true,pin:p});pin=p;try{sessionStorage.setItem(PINK,p)}catch(e){}
-      store[w]=[];$$('.wall').forEach(render)}
-    catch(e){if(e.status===403){pin='';try{sessionStorage.removeItem(PINK)}catch(_){}flash(wall,'PIN incorrecto')}else flash(wall,'No se pudo vaciar')}};
+    try{await api('DELETE',{wall:w,all:true,pin:p});store[w]=[];setAdmin(p)}
+    catch(e){if(e.status===403){setAdmin('');flash(wall,'PIN incorrecto')}else flash(wall,'No se pudo vaciar')}};
   render(wall);
 });
+
+/* modo coordinación: abrir la web con #admin al final del link → pide el PIN una vez */
+function setAdmin(p){pin=p;try{p?sessionStorage.setItem(PINK,p):sessionStorage.removeItem(PINK)}catch(e){}
+  document.body.classList.toggle('admin',!!p);let bd=$('#admin-badge');
+  if(p&&!bd){bd=document.createElement('button');bd.id='admin-badge';bd.type='button';bd.textContent='Modo coordinación · salir';bd.title='Podés borrar cualquier mensaje con la ✕';
+    bd.onclick=()=>setAdmin('');document.body.appendChild(bd)}
+  if(!p&&bd)bd.remove();
+  $$('.wall').forEach(render);}
+async function askAdmin(){const p=prompt('PIN de coordinación:');if(!p)return;
+  try{await api('POST',{check:true,pin:p});setAdmin(p)}catch(e){alert(e.status===403?'PIN incorrecto':'No se pudo verificar el PIN')}}
+const wantsAdmin=()=>/^#admin$/i.test(location.hash);
+addEventListener('hashchange',()=>{if(REMOTE&&wantsAdmin()&&!pin)askAdmin()});
 
 /* arranque: si hay servidor, muros compartidos; si no, locales */
 const useLocal=()=>{WALLS.forEach(w=>store[w]=Array.isArray(local[w])?local[w]:[]);READY=true;$$('.wall').forEach(render)};
 if(/^https?:$/.test(location.protocol)){
   api('GET').then(d=>{REMOTE=true;READY=true;WALLS.forEach(w=>store[w]=d[w]||[]);$$('.wall').forEach(render);
+    if(pin)setAdmin(pin);else if(wantsAdmin())askAdmin();
     setInterval(sync,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});}).catch(useLocal);
 }else useLocal();
 addEventListener('resize',()=>{});

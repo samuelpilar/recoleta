@@ -55,6 +55,11 @@ export default async function handler(req, res) {
       return res.status(200).json(out);
     }
 
+    // Verificar el PIN de coordinación (modo coordinación, sin borrar nada)
+    if (req.method === 'POST' && body.check) {
+      return PIN && same(body.pin, PIN) ? res.status(200).json({ ok: true }) : res.status(403).json({ error: 'pin' });
+    }
+
     const w = body.wall;
     if (!WALLS.includes(w)) return res.status(400).json({ error: 'bad wall' });
 

@@ -15,6 +15,8 @@ Configuración (una sola vez, en el proyecto de Vercel):
 2. **Settings → Environment Variables** → agregar `ADMIN_PIN` con un número que solo sepa coordinación (permite vaciar muros y borrar cualquier mensaje).
 3. **Deployments → Redeploy** para que tome las variables.
 
+**Modo coordinación:** abrí la web con `#admin` al final del link (ej. `https://tu-sitio.vercel.app/#admin`), ingresá el PIN y vas a ver la ✕ en todos los mensajes para borrar el que quieras. Dura mientras esté abierta esa pestaña; el botón “Modo coordinación · salir” lo desactiva.
+
 Reglas: cada persona puede borrar solo lo que escribió (desde su mismo dispositivo); “Vaciar” pide el PIN. Máximo 280 caracteres por mensaje y 300 mensajes por muro.
 
 Si la base no está configurada o se abre el archivo localmente, los muros funcionan como antes: guardados solo en ese navegador.
