@@ -302,6 +302,7 @@ body.light #brand{filter:invert(1) brightness(.2)}body.light #tools button{color
 .wall-head p{margin-top:10px;color:#d9d4f3;max-width:52ch;line-height:1.45}
 .board{position:relative;flex:1;min-height:46vh;margin:3vh 0}
 .chip{position:absolute;padding:.5em .9em;border-radius:22px 22px 22px 6px;font-weight:700;line-height:1.15;max-width:min(460px,72%);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.25);animation:bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.chip button[hidden]{display:none!important}
 .chip button{all:unset;cursor:pointer;position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;opacity:0}
 .chip:hover button{opacity:.6}
 @keyframes bob{50%{translate:0 -6px}}
@@ -767,12 +768,24 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(goingDown||!
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');$$('.count',e.target).forEach(c=>{if(!c.closest('.scene'))runCount(c)});if(e.target.id==='cierre')buildCloud();}}),{threshold:.25});
 $$('.io,.fade-up,#hoy .quad').forEach(el=>io.observe(el));
 
-/* ---------- walls ---------- */
-const KEY='recoleta-rewind-2026';
+/* ---------- walls ----------
+   En la web (Vercel) los mensajes se comparten vía /api/wall y se actualizan solos cada pocos segundos.
+   Abierto como archivo local o sin servidor, quedan guardados solo en este navegador. */
+const KEY='recoleta-rewind-2026',OWNK='recoleta-rewind-own',PINK='recoleta-rewind-pin';
 const MINE=['Proactividad','Honestidad','Confianza','Participación activa'];
+const WALLS=['mentor','ev','normas'];
 let store={mentor:[],ev:[],normas:[],mine:MINE.slice()};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let local={};try{local=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+if(local.mine)store.mine=local.mine;
+let REMOTE=false,READY=false,inflight=0,pin='';
+let own={};try{own=JSON.parse(localStorage.getItem(OWNK))||{}}catch(e){}
+try{pin=sessionStorage.getItem(PINK)||''}catch(e){}
+const saveOwn=()=>{try{localStorage.setItem(OWNK,JSON.stringify(own))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(REMOTE?{mine:store.mine}:store))}catch(e){}};
+const api=async(method,body)=>{const r=await fetch('/api/wall',{method,cache:'no-store',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){const e=new Error('api '+r.status);e.status=r.status;throw e}return r.json()};
+const wallEl=w=>$(`.wall[data-wall="${w}"]`);
+const canDel=item=>!REMOTE||!!(item.id&&(own[item.id]||pin));
 const palette=['#ffc23d','#f6f3ff','#7fb2ea','#f08fc0','#f5a874','#3fd6a6','#c9a0f0'];
 
 function place(board,chip){
@@ -784,34 +797,80 @@ function place(board,chip){
     if(ov<bs){bs=ov;best={x,y}}if(ov===0)break;}
   chip.style.left=(best.x/bw*100)+'%';chip.style.top=(best.y/bh*100)+'%';
 }
+async function removeItem(wall,item){
+  const w=wall.dataset.wall,arr=store[w],j=arr.indexOf(item);if(j>-1)arr.splice(j,1);render(wall);
+  if(!REMOTE){save();return}
+  try{await api('DELETE',{wall:w,id:item.id,key:own[item.id]||pin});delete own[item.id];saveOwn()}catch(e){sync(true)}
+}
 function makeChip(wall,item,idx){
   const board=$('.board',wall),c=document.createElement('div');c.className='chip';
   const len=item.t.length,fs=len<14?2.1:len<30?1.55:len<60?1.2:1;
   c.style.fontSize=fs+'rem';c.style.background=palette[idx%palette.length];c.style.rotate=((idx*37%9)-4)+'deg';c.style.setProperty('--d',(-idx*.7)+'s');
   const span=document.createElement('span');span.textContent=(wall.dataset.wall==='normas'?(idx+1)+'. ':'')+item.t;c.appendChild(span);
-  const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Quitar');x.textContent='✕';
-  x.onclick=()=>{const arr=store[wall.dataset.wall];const j=arr.indexOf(item);if(j>-1)arr.splice(j,1);save();render(wall)};c.appendChild(x);
+  const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Quitar');x.textContent='✕';x.hidden=!canDel(item);
+  x.onclick=()=>removeItem(wall,item);c.appendChild(x);
   board.appendChild(c);
-  if(item.x!=null){c.style.left=item.x+'%';c.style.top=item.y+'%'}else{place(board,c);item.x=parseFloat(c.style.left);item.y=parseFloat(c.style.top);save()}
+  if(item.x!=null){c.style.left=item.x+'%';c.style.top=item.y+'%'}else{place(board,c);item.x=parseFloat(c.style.left);item.y=parseFloat(c.style.top);if(!REMOTE)save()}
   return c;
 }
 function render(wall){const board=$('.board',wall);board.innerHTML='';store[wall.dataset.wall].forEach((it,i)=>makeChip(wall,it,i));count(wall)}
-function count(wall){const n=store[wall.dataset.wall].length;$('.count-chip',wall).textContent=n?`${n} ${n===1?'mensaje':'mensajes'}`:'Todavía nada. ¡Arrancá vos!'}
+function count(wall){const n=store[wall.dataset.wall].length;
+  $('.count-chip',wall).textContent=!READY?'Conectando…':(n?`${n} ${n===1?'mensaje':'mensajes'}`:'Todavía nada. ¡Arrancá vos!')+(REMOTE?' · en vivo':'')}
+function flash(wall,msg){const el=$('.count-chip',wall);el.textContent=msg;setTimeout(()=>count(wall),3000)}
+
+/* trae lo que escribieron los demás */
+async function sync(force){
+  if(!REMOTE||inflight||(document.hidden&&!force))return;
+  let d;try{d=await api('GET')}catch(e){return}
+  if(inflight)return;
+  WALLS.forEach(w=>{
+    const srv=d[w]||[],cur=store[w],wall=wallEl(w);if(!wall)return;
+    const srvIds=new Set(srv.map(i=>i.id)),curIds=new Set(cur.map(i=>i.id));
+    if(cur.some(i=>!srvIds.has(i.id))){store[w]=srv;render(wall);return}
+    const added=srv.filter(i=>!curIds.has(i.id));if(!added.length)return;
+    added.forEach(it=>{cur.push(it);const c=makeChip(wall,it,cur.length-1);
+      if(!RM&&c.animate)c.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.3,.9,.3,1)'})});
+    count(wall);
+  });
+}
+
 $$('.wall').forEach(wall=>{
-  const form=$('form',wall),ta=$('textarea',wall),live=$('.live',wall);
+  const w=wall.dataset.wall,form=$('form',wall),ta=$('textarea',wall),live=$('.live',wall);
+  ta.maxLength=280;
   const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};
   ta.addEventListener('input',()=>{grow();const v=ta.value.trim();live.classList.toggle('show',!!v);live.innerHTML='';if(v){live.append(v);const t=document.createElement('span');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';live.appendChild(t)}});
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-  form.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim().replace(/\s+/g,' ');if(!v)return;
-    const arr=store[wall.dataset.wall],item={t:v};arr.push(item);
+  form.addEventListener('submit',e=>{e.preventDefault();if(!READY)return;const v=ta.value.trim().replace(/\s+/g,' ');if(!v)return;
+    const arr=store[w],item={t:v};arr.push(item);
     const from=live.getBoundingClientRect();const chip=makeChip(wall,item,arr.length-1);count(wall);
     ta.value='';grow();live.classList.remove('show');
     if(!RM&&chip.animate){const to=chip.getBoundingClientRect();const dx=from.left-to.left,dy=from.top-to.top;
       chip.animate([{transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:.6},{transform:'translate(0,0) scale(1.12)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.3,.9,.3,1)'});}
-    save();});
-  $('.clear',wall).onclick=()=>{if(!store[wall.dataset.wall].length)return;const b=$('.clear',wall);if(b.dataset.arm){store[wall.dataset.wall]=[];save();render(wall);delete b.dataset.arm;b.textContent='Vaciar'}else{b.dataset.arm=1;b.textContent='¿Seguro? Tocá de nuevo';setTimeout(()=>{delete b.dataset.arm;b.textContent='Vaciar'},3000)}};
+    if(!REMOTE){save();return}
+    inflight++;
+    api('POST',{wall:w,t:v,x:item.x,y:item.y})
+      .then(r=>{item.id=r.item.id;item.ts=r.item.ts;own[item.id]=r.key;saveOwn();$('button',chip).hidden=false})
+      .catch(err=>{const j=store[w].indexOf(item);if(j>-1)store[w].splice(j,1);render(wall);ta.value=v;grow();
+        flash(wall,err.status===409?'El muro está lleno':'No se pudo enviar. Probá de nuevo.')})
+      .finally(()=>{inflight--});
+  });
+  $('.clear',wall).onclick=async()=>{if(!store[w].length)return;const b=$('.clear',wall);
+    if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Seguro? Tocá de nuevo';setTimeout(()=>{delete b.dataset.arm;b.textContent='Vaciar'},3000);return}
+    delete b.dataset.arm;b.textContent='Vaciar';
+    if(!REMOTE){store[w]=[];save();render(wall);return}
+    const p=pin||prompt('Vaciar el muro borra los mensajes de todos.\nIngresá el PIN de coordinación:');if(!p)return;
+    try{await api('DELETE',{wall:w,all:true,pin:p});pin=p;try{sessionStorage.setItem(PINK,p)}catch(e){}
+      store[w]=[];$$('.wall').forEach(render)}
+    catch(e){if(e.status===403){pin='';try{sessionStorage.removeItem(PINK)}catch(_){}flash(wall,'PIN incorrecto')}else flash(wall,'No se pudo vaciar')}};
   render(wall);
 });
+
+/* arranque: si hay servidor, muros compartidos; si no, locales */
+const useLocal=()=>{WALLS.forEach(w=>store[w]=Array.isArray(local[w])?local[w]:[]);READY=true;$$('.wall').forEach(render)};
+if(/^https?:$/.test(location.protocol)){
+  api('GET').then(d=>{REMOTE=true;READY=true;WALLS.forEach(w=>store[w]=d[w]||[]);$$('.wall').forEach(render);
+    setInterval(sync,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});}).catch(useLocal);
+}else useLocal();
 addEventListener('resize',()=>{});
 
 /* mentor expectations */
