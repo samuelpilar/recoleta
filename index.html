@@ -371,25 +371,39 @@ body.admin .chip button{opacity:.9}
 }
 
 /* ---------- reconocimientos ---------- */
-.ph{position:relative;margin:0;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center}
-.ph::before{content:"";position:absolute;left:8%;right:8%;bottom:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 20px 60px color-mix(in srgb,var(--c) 45%,transparent)}
-.ph img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
-.ph .ini{position:absolute;left:8%;right:8%;bottom:0;aspect-ratio:1;display:grid;place-items:center;font-weight:900;font-size:clamp(1.4rem,4vw,3.4rem);color:#fff}
-.ph.ok .ini{display:none}
-#premios .group{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
-#premios .group .ph{width:21%;margin:0 -2.2%;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transform:translateY(30px);opacity:0}
-#premios.s-0 .group .ph{transform:none;opacity:1}
-#premios .group .ph:nth-child(odd){margin-bottom:5%}
-#premios .group .ph:nth-child(2){transition-delay:.08s}#premios .group .ph:nth-child(3){transition-delay:.16s}#premios .group .ph:nth-child(4){transition-delay:.24s}#premios .group .ph:nth-child(5){transition-delay:.32s}#premios .group .ph:nth-child(6){transition-delay:.4s}
-#premios.s-1 .group{opacity:0;transform:scale(.9);pointer-events:none}
-#premios .solo{position:absolute;left:50%;bottom:4%;width:min(60%,calc(46 * var(--vh)));translate:-50% 0;opacity:0;transform:translateY(40px) scale(.94);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#premios .rays{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 72% 50%,rgba(255,255,255,.035) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:radial-gradient(circle at 72% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(circle at 72% 50%,#000 10%,transparent 70%)}
+#premios .pin{grid-template-columns:minmax(300px,36%) 1fr}
+#premios .step h2{font-size:clamp(2.4rem,5vw,4.6rem)}
+#premios .cat{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.05;color:color-mix(in srgb,var(--c) 75%,#fff)}
+#premios .thx{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.1;color:color-mix(in srgb,var(--c) 60%,#fff)}
+.solo img{position:relative;display:block;height:100%;width:auto;margin:0 auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
+.solo .paper{position:absolute;inset:9% 0 7%;rotate:var(--r,0deg);background:radial-gradient(rgba(0,0,0,.16) 1.1px,transparent 1.7px) 0 0/12px 12px,var(--c);clip-path:polygon(0.0% 0.8%,7.7% 0.4%,15.4% 1.7%,23.1% 0.2%,30.8% 1.4%,38.5% 1.0%,46.2% 0.2%,53.8% 1.3%,61.5% 0.1%,69.2% 1.1%,76.9% 0.2%,84.6% 0.2%,92.3% 1.1%,100.0% 2.1%,99.7% 7.7%,99.4% 15.4%,98.4% 23.1%,97.5% 30.8%,98.5% 38.5%,99.0% 46.2%,97.5% 53.8%,99.9% 61.5%,97.8% 69.2%,99.2% 76.9%,99.6% 84.6%,99.7% 92.3%,99.2% 100.0%,92.3% 97.9%,84.6% 99.5%,76.9% 98.5%,69.2% 98.3%,61.5% 99.0%,53.8% 98.6%,46.2% 99.8%,38.5% 99.8%,30.8% 99.5%,23.1% 98.2%,15.4% 98.9%,7.7% 99.2%,0.0% 98.5%,1.2% 92.3%,0.8% 84.6%,2.1% 76.9%,1.8% 69.2%,0.6% 61.5%,1.5% 53.8%,1.4% 46.2%,2.3% 38.5%,1.9% 30.8%,0.7% 23.1%,2.5% 15.4%,0.3% 7.7%);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.solo .tape{position:absolute;top:5%;left:-7%;width:30%;height:7%;background:rgba(232,228,214,.82);rotate:-27deg;box-shadow:0 2px 6px rgba(0,0,0,.15);clip-path:polygon(2% 10%,98% 0,100% 90%,0 100%)}
+#premios .solo{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:.78;margin:0;translate:-50% -50%;opacity:0;transform:translateY(40px) scale(.95);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
 #premios.s-1:not(.s-2) .p1,#premios.s-2:not(.s-3) .p2,#premios.s-3:not(.s-4) .p3,#premios.s-4:not(.s-5) .p4,#premios.s-5 .p5{opacity:1;transform:none}
-#premios .note{position:absolute;right:-14%;top:18%;max-width:12em;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;line-height:1.25;padding:10px 14px;border-radius:18px 18px 18px 6px;box-shadow:0 14px 40px rgba(0,0,0,.3);rotate:4deg}
-#premios .thx{font-size:clamp(1.5rem,2.4vw,2.1rem);color:var(--sun);line-height:1.1}
-#gracias .mari{width:min(220px,46vw);margin:0 auto calc(2 * var(--vh))}
-@media (max-width:860px){#premios .group .ph{width:24%}#premios .solo{width:min(62%,calc(34 * var(--vh)))}#premios .note{right:-20%;top:8%;font-size:.78rem}#premios .thx{font-size:1.2rem}#premios .step{gap:10px}#premios .pin{grid-template-rows:calc(42 * var(--vh)) 1fr}#premios .vis{height:calc(40 * var(--vh))}#premios .step p{font-size:.95rem;line-height:1.42}}
-#premios .solo .ini{font-size:clamp(3rem,9vw,6rem)}
-
+#premios .note{position:absolute;left:50%;bottom:3%;translate:-50% 0;white-space:nowrap;background:var(--sun);color:var(--ink);font-weight:900;font-size:clamp(.8rem,1.1vw,1rem);padding:8px 16px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#premios .group{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 2% 8%;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#premios .g{margin:0 -1.4%;min-width:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#premios .g img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+#premios.s-0 .g{opacity:1;transform:none}
+#premios .g:nth-child(2){transition-delay:.07s}#premios .g:nth-child(3){transition-delay:.14s}#premios .g:nth-child(4){transition-delay:.21s}#premios .g:nth-child(5){transition-delay:.28s}#premios .g:nth-child(6){transition-delay:.35s}
+#premios.s-1 .group{opacity:0;transform:scale(.92);pointer-events:none}
+#gracias .gr-grid{display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center;max-width:1100px;margin:0 auto;text-align:left}
+#gracias .gr-copy p{margin-left:0}
+#gracias .mari{position:relative;height:min(calc(66 * var(--vh)),560px);aspect-ratio:.8;margin:0 auto}
+#gracias .gr-copy .hand{font-size:clamp(3.2rem,7vw,7.5rem)}
+#gracias .mari .paper{background:radial-gradient(rgba(0,0,0,.14) 1.1px,transparent 1.7px) 0 0/12px 12px,linear-gradient(160deg,#2871ac,#8e2e8d 45%,#e2215c 75%,#db743a)}
+@media (max-width:860px){
+  #premios .pin{grid-template-columns:1fr;grid-template-rows:calc(46 * var(--vh)) 1fr}
+  #premios .vis{height:calc(44 * var(--vh))}
+  #premios .rays{background:repeating-conic-gradient(from 0deg at 50% 25%,rgba(255,255,255,.035) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:radial-gradient(circle at 50% 25%,#000 10%,transparent 60%);mask-image:radial-gradient(circle at 50% 25%,#000 10%,transparent 60%)}
+  #premios .solo{height:96%}
+  #premios .group{padding-bottom:2%}
+  #premios .step{gap:8px}#premios .step h2{font-size:2rem}#premios .step p{font-size:.95rem;line-height:1.42}
+  #premios .cat{font-size:1.35rem}#premios .thx{font-size:1.25rem}
+  #gracias .gr-grid{grid-template-columns:1fr;gap:calc(3 * var(--vh));text-align:center}#gracias .gr-copy p{margin:calc(2 * var(--vh)) auto 0}
+  #gracias .mari{height:calc(42 * var(--vh))}
+}
 /* ---------- ajustes teléfono ---------- */
 @media (max-width:860px){
   #tools{display:none}
@@ -553,31 +567,38 @@ body.admin .chip button{opacity:.9}
 </section>
 
 <!-- ============ RECONOCIMIENTOS ============ -->
-<section id="premios" data-bg="#1a1033" data-glow="0.45" class="scene" style="--h:6" data-steps="6" data-chapter="Reconocimientos">
+<section id="premios" data-bg="#150f2e" data-glow="0.45" class="scene" style="--h:6" data-steps="6" data-chapter="Reconocimientos">
+  <div class="rays" aria-hidden="true"></div>
   <div class="pin">
     <div class="copy">
-      <div class="step" data-i="0"><span class="tag" style="background:var(--sun);color:var(--ink)">Reconocimientos 2026</span><h2>En un año difícil, hubo gente que <span class="hand" style="color:var(--sun)">empujó</span>.</h2><p>Queremos reconocerlos a todos.</p></div>
-      <div class="step" data-i="1"><span class="tag" style="background:var(--magenta)">Creatividad e iniciativa</span><h2>Sofi</h2><p>Impulsó la generación de contenido, produjo el reel del programa de Nueva Zelanda, buscó colaboradores, compartió contactos de colegios y propuso acciones para conseguirle familia a Océane.</p></div>
-      <div class="step" data-i="2"><span class="tag" style="background:var(--purple)">Proactividad y vinculación con la comunidad</span><h2>María Grazia</h2><p>Identificó una oportunidad para promocionar el programa de rugby, buscó información por iniciativa propia, contactó colegios y exploró nuevos canales de comunicación con las familias. También colaboró con Sofi.</p></div>
-      <div class="step" data-i="3"><span class="tag" style="background:var(--blue)">Compromiso con la experiencia intercultural</span><h2>Ana</h2><p>Participó de la orientación de Sending junto con Redes, acompañó a los estudiantes y compartió el registro de la actividad con la EV.</p><p class="thx hand">¡Gracias por asumir la coordinación de Sending!</p></div>
-      <div class="step" data-i="4"><span class="tag" style="background:#1f7d64">Participación y construcción de equipo</span><h2>Demián</h2><p>Compartió oportunidades de difusión, mostró interés por las actividades de sus compañeros y tomó la iniciativa de convocar una reunión de EV.</p></div>
-      <div class="step" data-i="5"><span class="tag" style="background:#b8860b">Predisposición y responsabilidad</span><h2>Juan Bautista</h2><p>Mostró disponibilidad inmediata para contactar potenciales familias anfitrionas.</p><p class="thx hand">¡Gracias por asumir la coordinación de Hosting!</p></div>
+      <div class="step" data-i="0"><span class="tag" style="background:var(--sun);color:var(--ink)">Reconocimientos 2026</span><h2>En un año difícil, hubo gente que empujó.</h2><p>Queremos reconocerlos a todos.</p></div>
+      <div class="step" data-i="1" style="--c:#e8783a"><div class="cat hand">Creatividad e iniciativa</div><h2>Sofi</h2><p>Impulsó la generación de contenido, produjo el reel del programa de Nueva Zelanda, buscó colaboradores, compartió contactos de colegios y propuso acciones para conseguirle familia a Océane.</p></div>
+      <div class="step" data-i="2" style="--c:#e2215c"><div class="cat hand">Proactividad y vinculación con la comunidad</div><h2>María Grazia</h2><p>Identificó una oportunidad para promocionar el programa de rugby, buscó información por iniciativa propia, contactó colegios y exploró nuevos canales de comunicación con las familias. También colaboró con Sofi.</p></div>
+      <div class="step" data-i="3" style="--c:#a43fb4"><div class="cat hand">Compromiso con la experiencia intercultural</div><h2>Ana</h2><p>Participó de la orientación de Sending junto con Redes, acompañó a los estudiantes y compartió el registro de la actividad con la EV.</p><p class="thx hand">¡Gracias por asumir la coordinación de Sending!</p></div>
+      <div class="step" data-i="4" style="--c:#2f6fb8"><div class="cat hand">Participación y construcción de equipo</div><h2>Demián</h2><p>Compartió oportunidades de difusión, mostró interés por las actividades de sus compañeros y tomó la iniciativa de convocar una reunión de EV.</p></div>
+      <div class="step" data-i="5" style="--c:#1e8ad6"><div class="cat hand">Predisposición y responsabilidad</div><h2>Juan Bautista</h2><p>Mostró disponibilidad inmediata para contactar potenciales familias anfitrionas.</p><p class="thx hand">¡Gracias por asumir la coordinación de Hosting!</p></div>
     </div>
     <div class="vis" aria-hidden="true">
-      <div class="group"><figure class="ph g" style="--c:#e2215c"><span class="ini">S</span><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#92278f"><span class="ini">MG</span><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#2f6fb8"><span class="ini">A</span><img src="img/ana-cut.webp" alt="Ana" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#e8783a"><span class="ini">M</span><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#3fd6a6"><span class="ini">D</span><img src="img/demian-cut.webp" alt="Demián" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#ffc23d"><span class="ini">JB</span><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure></div>
-      <figure class="ph solo p1" style="--c:#e2215c"><span class="ini">S</span><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><figcaption class="note">casi 20 seguidores nuevos con su reel</figcaption></figure><figure class="ph solo p2" style="--c:#92278f"><span class="ini">MG</span><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p3" style="--c:#2f6fb8"><span class="ini">A</span><img src="img/ana-cut.webp" alt="Ana" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p4" style="--c:#3fd6a6"><span class="ini">D</span><img src="img/demian-cut.webp" alt="Demián" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p5" style="--c:#ffc23d"><span class="ini">JB</span><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <div class="group"><figure class="g" style="flex:0.376;--k:1"><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" decoding="async"></figure><figure class="g" style="flex:0.319;--k:1"><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" decoding="async"></figure><figure class="g" style="flex:0.301;--k:1"><img src="img/ana-cut.webp" alt="Ana" loading="lazy" decoding="async"></figure><figure class="g" style="flex:0.291;--k:1"><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" decoding="async"></figure><figure class="g" style="flex:0.361;--k:1"><img src="img/demian-cut.webp" alt="Demián" loading="lazy" decoding="async"></figure><figure class="g" style="flex:0.362;--k:0.8"><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" decoding="async"></figure></div>
+      <figure class="solo p1" style="--c:#e8783a;--r:-1.5deg"><div class="paper"></div><div class="tape"></div><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" decoding="async"><figcaption class="note">casi 20 seguidores nuevos con su reel</figcaption></figure>
+      <figure class="solo p2" style="--c:#e2215c;--r:1.5deg"><div class="paper"></div><div class="tape"></div><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" decoding="async"></figure>
+      <figure class="solo p3" style="--c:#a43fb4;--r:-1.5deg"><div class="paper"></div><div class="tape"></div><img src="img/ana-cut.webp" alt="Ana" loading="lazy" decoding="async"></figure>
+      <figure class="solo p4" style="--c:#2f6fb8;--r:1.5deg"><div class="paper"></div><div class="tape"></div><img src="img/demian-cut.webp" alt="Demián" loading="lazy" decoding="async"></figure>
+      <figure class="solo p5" style="--c:#1e8ad6;--r:-1.5deg"><div class="paper"></div><div class="tape"></div><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" decoding="async"></figure>
     </div>
     <div class="steps-dots" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ============ GRACIAS ============ -->
-<section id="gracias" data-bg="#f6f3ff" data-glow="0" class="full io">
-  <div>
-    <div class="fade-up"><figure class="ph mari" style="--c:#e8783a"><span class="ini">M</span><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure></div>
-    <div class="kicker fade-up" style="color:#6d6790">Noviembre 2026</div>
-    <div class="hand fade-up">Gracias, Marianella.</div>
-    <p class="fade-up">En diciembre de 2025 planificó este año identificando los problemas que había que resolver. En noviembre dejó la presidencia y eligió seguir con nosotros como voluntaria. Ese gesto también es parte de esta historia.</p>
+<section id="gracias" data-bg="#efedf8" data-glow="0" class="full io">
+  <div class="gr-grid">
+    <figure class="solo mari fade-up" style="--r:-2deg"><div class="paper"></div><div class="tape"></div><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" decoding="async"></figure>
+    <div class="gr-copy">
+      <div class="kicker fade-up" style="color:#6d6790">Noviembre 2026</div>
+      <div class="hand fade-up">Gracias, Marianella.</div>
+      <p class="fade-up">En diciembre de 2025 planificó este año identificando los problemas que había que resolver. En noviembre dejó la presidencia y eligió seguir con nosotros como voluntaria. Ese gesto también es parte de esta historia.</p>
+    </div>
   </div>
 </section>
 
