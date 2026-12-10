@@ -370,9 +370,32 @@ body.admin .chip button{opacity:.9}
   .board{min-height:0}
 }
 
+/* ---------- reconocimientos ---------- */
+.ph{position:relative;margin:0;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center}
+.ph::before{content:"";position:absolute;left:8%;right:8%;bottom:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 20px 60px color-mix(in srgb,var(--c) 45%,transparent)}
+.ph img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.ph .ini{position:absolute;left:8%;right:8%;bottom:0;aspect-ratio:1;display:grid;place-items:center;font-weight:900;font-size:clamp(1.4rem,4vw,3.4rem);color:#fff}
+.ph.ok .ini{display:none}
+#premios .group{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#premios .group .ph{width:21%;margin:0 -2.2%;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transform:translateY(30px);opacity:0}
+#premios.s-0 .group .ph{transform:none;opacity:1}
+#premios .group .ph:nth-child(odd){margin-bottom:5%}
+#premios .group .ph:nth-child(2){transition-delay:.08s}#premios .group .ph:nth-child(3){transition-delay:.16s}#premios .group .ph:nth-child(4){transition-delay:.24s}#premios .group .ph:nth-child(5){transition-delay:.32s}#premios .group .ph:nth-child(6){transition-delay:.4s}
+#premios.s-1 .group{opacity:0;transform:scale(.9);pointer-events:none}
+#premios .solo{position:absolute;left:50%;bottom:4%;width:min(60%,calc(46 * var(--vh)));translate:-50% 0;opacity:0;transform:translateY(40px) scale(.94);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#premios.s-1:not(.s-2) .p1,#premios.s-2:not(.s-3) .p2,#premios.s-3:not(.s-4) .p3,#premios.s-4:not(.s-5) .p4,#premios.s-5 .p5{opacity:1;transform:none}
+#premios .note{position:absolute;right:-14%;top:18%;max-width:12em;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;line-height:1.25;padding:10px 14px;border-radius:18px 18px 18px 6px;box-shadow:0 14px 40px rgba(0,0,0,.3);rotate:4deg}
+#premios .thx{font-size:clamp(1.5rem,2.4vw,2.1rem);color:var(--sun);line-height:1.1}
+#gracias .mari{width:min(220px,46vw);margin:0 auto calc(2 * var(--vh))}
+@media (max-width:860px){#premios .group .ph{width:24%}#premios .solo{width:min(62%,calc(34 * var(--vh)))}#premios .note{right:-20%;top:8%;font-size:.78rem}#premios .thx{font-size:1.2rem}#premios .step{gap:10px}#premios .pin{grid-template-rows:calc(42 * var(--vh)) 1fr}#premios .vis{height:calc(40 * var(--vh))}#premios .step p{font-size:.95rem;line-height:1.42}}
+#premios .solo .ini{font-size:clamp(3rem,9vw,6rem)}
+
 /* ---------- ajustes teléfono ---------- */
-@media (max-width:760px){
+@media (max-width:860px){
   #tools{display:none}
+  /* Sending: en 'mayor potencial' la tarjeta de Ana se va y quedan los puntos y las etiquetas */
+  #sending.s-4 .badge{opacity:0!important}
+  #sending .dots{inset:6% 8% 26% 8%}
   /* Sending: la tarjeta de Ana se estiraba (top inline + bottom) */
   #sending .badge{top:auto!important;bottom:26%!important;right:0!important;left:auto!important}
   /* Hosting: número, barras y tarjeta se pisaban */
@@ -391,6 +414,7 @@ body.admin .chip button{opacity:.9}
   .board .chip{position:relative;left:auto!important;top:auto!important;font-size:1.02rem!important;max-width:100%;animation:none;border-radius:18px 18px 18px 6px}
 }
 @media (hover:none){.chip button{opacity:.6}}
+@media (pointer:coarse){#tools{display:none}}
 </style>
 </head>
 <body>
@@ -528,9 +552,29 @@ body.admin .chip button{opacity:.9}
   </div>
 </section>
 
+<!-- ============ RECONOCIMIENTOS ============ -->
+<section id="premios" data-bg="#1a1033" data-glow="0.45" class="scene" style="--h:6" data-steps="6" data-chapter="Reconocimientos">
+  <div class="pin">
+    <div class="copy">
+      <div class="step" data-i="0"><span class="tag" style="background:var(--sun);color:var(--ink)">Reconocimientos 2026</span><h2>En un año difícil, hubo gente que <span class="hand" style="color:var(--sun)">empujó</span>.</h2><p>Queremos reconocerlos a todos.</p></div>
+      <div class="step" data-i="1"><span class="tag" style="background:var(--magenta)">Creatividad e iniciativa</span><h2>Sofi</h2><p>Impulsó la generación de contenido, produjo el reel del programa de Nueva Zelanda, buscó colaboradores, compartió contactos de colegios y propuso acciones para conseguirle familia a Océane.</p></div>
+      <div class="step" data-i="2"><span class="tag" style="background:var(--purple)">Proactividad y vinculación con la comunidad</span><h2>María Grazia</h2><p>Identificó una oportunidad para promocionar el programa de rugby, buscó información por iniciativa propia, contactó colegios y exploró nuevos canales de comunicación con las familias. También colaboró con Sofi.</p></div>
+      <div class="step" data-i="3"><span class="tag" style="background:var(--blue)">Compromiso con la experiencia intercultural</span><h2>Ana</h2><p>Participó de la orientación de Sending junto con Redes, acompañó a los estudiantes y compartió el registro de la actividad con la EV.</p><p class="thx hand">¡Gracias por asumir la coordinación de Sending!</p></div>
+      <div class="step" data-i="4"><span class="tag" style="background:#1f7d64">Participación y construcción de equipo</span><h2>Demián</h2><p>Compartió oportunidades de difusión, mostró interés por las actividades de sus compañeros y tomó la iniciativa de convocar una reunión de EV.</p></div>
+      <div class="step" data-i="5"><span class="tag" style="background:#b8860b">Predisposición y responsabilidad</span><h2>Juan Bautista</h2><p>Mostró disponibilidad inmediata para contactar potenciales familias anfitrionas.</p><p class="thx hand">¡Gracias por asumir la coordinación de Hosting!</p></div>
+    </div>
+    <div class="vis" aria-hidden="true">
+      <div class="group"><figure class="ph g" style="--c:#e2215c"><span class="ini">S</span><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#92278f"><span class="ini">MG</span><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#2f6fb8"><span class="ini">A</span><img src="img/ana-cut.webp" alt="Ana" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#e8783a"><span class="ini">M</span><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#3fd6a6"><span class="ini">D</span><img src="img/demian-cut.webp" alt="Demián" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph g" style="--c:#ffc23d"><span class="ini">JB</span><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure></div>
+      <figure class="ph solo p1" style="--c:#e2215c"><span class="ini">S</span><img src="img/sofia-cut.webp" alt="Sofi" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><figcaption class="note">casi 20 seguidores nuevos con su reel</figcaption></figure><figure class="ph solo p2" style="--c:#92278f"><span class="ini">MG</span><img src="img/maria-grazia-cut.webp" alt="María Grazia" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p3" style="--c:#2f6fb8"><span class="ini">A</span><img src="img/ana-cut.webp" alt="Ana" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p4" style="--c:#3fd6a6"><span class="ini">D</span><img src="img/demian-cut.webp" alt="Demián" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><figure class="ph solo p5" style="--c:#ffc23d"><span class="ini">JB</span><img src="img/juan-bautista-cut.webp" alt="Juan Bautista" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+    </div>
+    <div class="steps-dots" aria-hidden="true"></div>
+  </div>
+</section>
+
 <!-- ============ GRACIAS ============ -->
 <section id="gracias" data-bg="#f6f3ff" data-glow="0" class="full io">
   <div>
+    <div class="fade-up"><figure class="ph mari" style="--c:#e8783a"><span class="ini">M</span><img src="img/marianella-cut.webp" alt="Marianella" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure></div>
     <div class="kicker fade-up" style="color:#6d6790">Noviembre 2026</div>
     <div class="hand fade-up">Gracias, Marianella.</div>
     <p class="fade-up">En diciembre de 2025 planificó este año identificando los problemas que había que resolver. En noviembre dejó la presidencia y eligió seguir con nosotros como voluntaria. Ese gesto también es parte de esta historia.</p>
