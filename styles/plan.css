@@ -1,0 +1,293 @@
+/* Diciembre 2026 · cuatro líneas que confluyen en Recoleta. */
+#hoy {
+  --station: #ffce42;
+  height: auto;
+  background: radial-gradient(#ffffff1a 1px, transparent 1px) 0 0 / 18px 18px, #191438;
+}
+#hoy .pin {
+  position: relative;
+  height: auto;
+  min-height: calc(100 * var(--vh));
+  padding: max(82px, 10vh) 8vw;
+  grid-template: auto / 100%;
+  place-items: center;
+}
+#hoy .map {
+  display: grid;
+  width: min(100%, 1320px);
+  position: relative;
+  grid-template-columns: 34% 32% 34%;
+  row-gap: max(40px, 8vh);
+}
+#hoy .q1 { --line: #82cbff }
+#hoy .q2 { --line: #fc8de1; --delay: .1s }
+#hoy .q3 { --line: #50efbf; --delay: .2s }
+#hoy .q4 { --line: #ff845f; --delay: .3s }
+#hoy .quad { align-self: center; transition-delay: var(--delay, 0s) }
+#hoy :is(.q2, .q4).quad { grid-column: 3; text-align: right }
+#hoy .quad .k {
+  color:var(--line);
+  font-size: .79rem;
+  letter-spacing: .1em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+#hoy .quad .k::before {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-right: .65em;
+  border-radius: 50%;
+  border: 3px solid;
+  box-sizing: border-box;
+}
+#hoy .quad h3 {
+  font-size: clamp(1.35rem, min(2.4vw, 4.3vh), 2.4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+  margin: .3em 0;
+}
+#hoy .quad p { font-size: clamp(.9rem, 1.2vw, 1.125rem); line-height:1.4; color:#e0defe }
+#hoy .routes { position:absolute; top:0; left:36%; width:28%; height:100%; overflow:visible }
+#hoy .routes path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+#hoy .map:has(.pinmark.inview) path { animation: route .85s var(--delay, 0s) ease-out both }
+@keyframes route { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#hoy .pinmark {
+  grid-area: 1 / 2 / 3 / 3;
+  place-self: center;
+  text-align: center;
+  padding: 2em 1em;
+  font-size: clamp(11px, 1.2vw, 20px);
+  color: var(--ink);
+  background: var(--station);
+  border: 4px solid var(--ink);
+  box-shadow: 0 .45em var(--ink), 0 .7em #ff467c;
+  border-radius: 50%;
+  rotate: -7deg;
+  width: 90%;
+  position: relative;
+}
+#hoy .pinmark b { font-size: 2.25em; font-weight: 900; letter-spacing: -.06em; display: block }
+#hoy .pinmark span { font-size: .9em; font-weight: 700 }
+@media (max-width: 860px) {
+  #hoy .map { grid-template-columns: 1fr; gap: 28px }
+  #hoy .routes { display:none }
+  #hoy .pinmark { grid-area:auto; width:max-content; padding:1.8em 3em; rotate:-3deg; font-size:13px }
+  #hoy .map .quad { grid-column:1; text-align:left; padding-left:24px; position:relative }
+  #hoy .quad::before {
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    border-radius:6px; background:var(--line);
+  }
+  #hoy .quad .k::before { display:none }
+}
+
+/* El plan · las dos curvas completan el dibujo en dos pasos. */
+#andamio { background:#271779 }
+#andamio .pin {
+  background: repeating-radial-gradient(ellipse at 80% 50%, transparent 0 22px, #a09aff13 23px 25px);
+}
+#andamio .step .tag {
+  background:#ffce42;
+  color:var(--ink);
+  border-radius:0;
+  rotate:-2deg;
+  letter-spacing:.08em;
+}
+#andamio .step h2 { text-wrap:balance; line-height:1 }
+#andamio .step p { color:#eeecff }
+#andamio.s-3 h2 { color:#ffce42 }
+#andamio .vis { display:grid; place-items:center }
+#andamio .chart { width: min(100%, 86vh); max-width: 800px }
+#andamio .concept { font-weight:700; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; text-align:center; margin-bottom: 1.5em }
+#andamio svg { display:block; width:100%; overflow:visible }
+#andamio .axes { stroke:#ffffff47; stroke-width:2; fill:none; stroke-dasharray:4 7 }
+#andamio .mentor { color:#6cd8ff }
+#andamio .team { color:#ffce42 }
+#andamio .chart text { fill:currentColor; font:700 22px var(--sans) }
+#andamio .chart .dates { color:#f2edff }
+#andamio .chart circle { fill:currentColor; stroke:#271779; stroke-width:4 }
+#andamio .guide, #andamio .curve {
+  fill:none; stroke:currentColor; stroke-width:15; stroke-linecap:round;
+}
+#andamio .guide { opacity:.42; stroke-width:7; stroke-dasharray:.008 .03 }
+#andamio .curve {
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  transition:stroke-dashoffset 1s cubic-bezier(.65,0,.2,1);
+}
+#andamio.s-1 .mentor .curve, #andamio.s-2 .team .curve { stroke-dashoffset:0 }
+#andamio .handoff {
+  stroke:#271779;
+  stroke-width:3;
+  fill:white;
+  transform:scale(0) rotate(-80deg);
+  transform-origin:297px 199px;
+  transition:transform .6s cubic-bezier(.32,1.5,.54,1);
+}
+#andamio.s-3 .handoff { transform:none }
+@media (max-width:860px) and (orientation:portrait) {
+  #andamio .pin { grid-template-rows: 41% 1fr; padding:72px 7vw; gap:4vh }
+  #andamio .copy, #andamio .vis { height:100%; min-height:0 }
+  #andamio .chart { width:min(100%, 42vh) }
+  #andamio .step { justify-content:center; gap:1.5vh }
+  #andamio .step h2 { font-size:clamp(1.6rem, min(8vw, 4.7vh), 3rem) }
+  #andamio .step p { font-size:clamp(.875rem, 2.2vh, 1.125rem); line-height:1.4 }
+}
+@media (orientation:portrait) and (max-height:650px) {
+  #andamio .pin { padding-block:52px 66px; gap:2vh }
+  #andamio .chart { width:min(100%, 37vh) }
+  #andamio .concept { margin-bottom:.6em; font-size:.625rem }
+  #andamio .step { gap:1.2vh }
+  #andamio .step h2 { font-size:clamp(1.3rem,4.2vh,1.65rem) }
+  #andamio .step .tag { font-size:.64rem }
+}
+@media (orientation:landscape) and (max-width:860px), (orientation:landscape) and (max-height:600px) {
+  #andamio .pin { grid-template: 100% / 48% 1fr; padding:56px 6vw; gap:4vw }
+  #andamio .copy, #andamio .vis { height:100%; min-height:0; order:0 }
+  #andamio .chart { width:min(100%, 76vh) }
+  #andamio .step { gap:8px; justify-content:center }
+  #andamio .step .tag, #andamio .concept { font-size:10px }
+  #andamio .step h2 { font-size:min(4.4vw, 7vh) }
+  #andamio .step p { font-size:clamp(.82rem,3.5vh,1rem); line-height:1.32 }
+}
+
+/* Etapas · cuatro portadas de disco con cambio de color horizontal. */
+#year { position:relative }
+#year .hpin { position:sticky; top:0; height:calc(100 * var(--vh)); overflow:hidden }
+#year .bg { position:absolute; inset:0 }
+#year .track { position:absolute; top:0; left:0; height:100%; display:flex; will-change:transform }
+.qpanel {
+  --record:#ffce42;
+  --label:#3427bd;
+  width:100vw;
+  height:100%;
+  flex:0 0 100vw;
+  display:grid;
+  grid-template-columns:40% 1fr;
+  align-items:center;
+  gap:6vw;
+  padding:72px 8vw 105px;
+  overflow:hidden;
+}
+.qpanel:nth-child(2) { --record:#ffa5e6; --label:#7014ae }
+.qpanel:nth-child(3) { --record:#ffde72; --label:#b52649 }
+.qpanel:nth-child(4) { --record:#7fffd0; --label:#004e4b }
+.qbig {
+  display:grid;
+  position:relative;
+  width:min(100%, 57vh);
+  aspect-ratio:1;
+  place-items:center;
+  justify-self:center;
+  align-self:center;
+  isolation:isolate;
+  color:var(--record);
+  rotate:-8deg;
+}
+.qbig::before, .qbig::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:50%;
+}
+.qbig::before {
+  background:
+    radial-gradient(circle closest-side, var(--ink) 69%, transparent 70%),
+    repeating-radial-gradient(circle closest-side, transparent 0 3%, #ffffff25 3.1% 3.8%),
+    conic-gradient(from 35deg, var(--ink), #67608c 8%, var(--ink) 15% 50%, #514b73 58%, var(--ink) 65%);
+  box-shadow:0 0 0 2px var(--ink);
+}
+.qbig::after {
+  z-index:-2;
+  inset:-10%;
+  background: repeating-conic-gradient(currentColor 0deg 6deg, transparent 6deg 12deg);
+  animation: quarter-spin 45s linear infinite;
+}
+@keyframes quarter-spin { to { transform:rotate(360deg) } }
+.qbig b {
+  font-size:min(16vw, 32vh);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.055em;
+  padding-right:.055em;
+  text-shadow:.02em .03em #ff477d;
+}
+.qbig small {
+  position:absolute;
+  bottom:14%;
+  font-weight:700;
+  font-size:clamp(.8rem,1.1vw,1.25rem);
+  background:var(--record);
+  color:var(--ink);
+  padding:.45em 1em;
+  white-space:nowrap;
+  rotate:5deg;
+}
+.qbody { max-width: 800px }
+.qbody h3 {
+  font-size:clamp(1.8rem, min(3.3vw,5.7vh),4rem);
+  letter-spacing:-.04em;
+  line-height:1.04;
+  text-wrap:balance;
+  margin-bottom:.55em;
+}
+.qbody ul { list-style:none }
+.qbody li {
+  padding:.65em 0 .65em 1.8em;
+  position:relative;
+  line-height:1.35;
+  border-top:1px solid #ffffff52;
+  font-size:clamp(.9rem, min(1.3vw,2.2vh),1.25rem);
+}
+.qbody li::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:.85em;
+  width:1em;
+  height:1em;
+  background:var(--record);
+  clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%);
+}
+.hbar { position:absolute; left:18%; right:18%; bottom:82px; height:3px; background:#ffffff5c; display:flex; justify-content:space-between }
+.hbar i { position:absolute; inset:0; background:white; transform-origin:left; transform:scaleX(0) }
+.hbar em { position:relative; top:8px; font-style:normal; font-size:.76rem; font-weight:700 }
+@media (max-width:860px) {
+  .qpanel { grid-template-columns:1fr; gap:4vh; padding:70px 7vw 102px; align-content:center }
+  .qbig { width:min(52vw, 24vh) }
+  .qbig b { font-size:min(24vw, 12vh) }
+  .qbig small { font-size:.78rem; bottom:8%; rotate:5deg }
+  .qbody h3 { font-size:clamp(1.3rem, min(5.8vw,3.6vh),2.2rem); text-align:center }
+  .qbody li { font-size:clamp(.84rem,min(3.6vw,1.87vh),1.125rem); padding-block:.45em }
+  .qbody li::before { top:.6em }
+}
+@media (max-height:680px) and (max-width:860px) {
+  .qbig { width:min(40vw, max(130px, 18vh)) }
+  .qbig b { font-size:min(19vw,max(58px, 9vh)) }
+  .qbig small { bottom:3%; font-size:.72rem }
+  .qbody li { padding-block:.35em }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  .qpanel { grid-template-columns:33% 1fr; gap:6vw; padding:57px 6vw }
+  .qbig { width:min(100%, 51vh) }
+  .qbig b { font-size:min(13vw,23vh) }
+  .qbig small { bottom:7%; font-size:clamp(.65rem,1.5vw,.84rem) }
+  .qbody h3 { font-size:clamp(1.25rem,3vw,1.65rem); text-align:left }
+  .qbody li { font-size:.8rem; padding-block:.35em }
+}
+@media (prefers-reduced-motion:reduce), (max-height:600px), print {
+  #year { height:auto!important }
+  #year .hpin { position:relative; height:auto }
+  #year .track { position:relative; flex-direction:column; transform:none!important }
+  .qpanel { flex:none; width:100%; min-height:calc(100 * var(--vh)); height:auto; background:var(--label); padding-bottom:72px }
+  .hbar { display:none }
+}

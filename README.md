@@ -1,6 +1,13 @@
 # Rewind 2026 · EV Recoleta
 
-Sitio estático (un solo `index.html`) publicado en Vercel.
+Presentación estática con 20 capítulos. Para conservar el diseño, mantené `styles/`, `img/` y `fonts/` junto a `index.html`. Las fuentes Montserrat y Caveat se sirven localmente con sus licencias en `fonts/`.
+
+## Presentar
+
+- Desde la raíz del proyecto, ejecutá `python3 -m http.server 8000 --bind 127.0.0.1` para probar el sitio con muros locales.
+- Usá las flechas ← y → o los botones inferiores para recorrer los pasos. Con Mayús + flecha saltás de capítulo.
+- Abrí el índice desde el contador de la esquina superior derecha. La tecla F activa o desactiva la pantalla completa en navegadores compatibles.
+- Si el dispositivo tiene activada la reducción de movimiento, los trimestres se muestran en vertical y se omiten las animaciones.
 
 ## Publicar
 1. En vercel.com → **Add New… → Project** → importar `samuelpilar/recoleta`.

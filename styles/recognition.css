@@ -1,0 +1,144 @@
+/* Reconocimientos · medallas de tinta y retratos recortados */
+#premios{--award-tone:#9748ff;--award-pop:#ffce42}
+#premios.s-1{--award-tone:#ff654a;--award-pop:#ffce42}
+#premios.s-2{--award-tone:#ff3287;--award-pop:#ff9ede}
+#premios.s-3{--award-tone:#9748ff;--award-pop:#9cfbff}
+#premios.s-4{--award-tone:#4264ff;--award-pop:#63ffcb}
+#premios.s-5{--award-tone:#22b9e7;--award-pop:#ffce42}
+#premios .pin{
+  grid-template-columns: 45% 1fr;
+  padding-inline:8vw;
+  gap:2vw;
+  background:radial-gradient(ellipse at 75% 52%,#401781,transparent 70%),#180d36;
+}
+#premios .copy{height:78%;z-index:1}
+#premios .step{gap:clamp(10px,2vh,20px);visibility:hidden;transition:opacity .18s,visibility .18s}
+#premios .step.active{visibility:visible;transition:opacity .3s .16s}
+#premios .step h2{
+  color:#fff9e9;
+  font-size:clamp(2.9rem,min(6vw,11vh),7.6rem);
+  letter-spacing:-.045em;
+  text-shadow:.035em .04em 0 #6b33ec;
+  text-wrap:balance;
+}
+#premios .step[data-i="0"] h2{font-size:clamp(2rem,min(4.2vw,7.5vh),5.4rem)}
+#premios .step h2 span{color:#ffce42}
+#premios .step .cat,#premios .step .thx{
+  font-size:clamp(1.45rem,min(2.7vw,4.6vh),2.7rem);
+  color:var(--award-pop);
+  line-height:1.02;
+  text-wrap:balance;
+}
+#premios .step .thx{font-size:clamp(1.38rem,2.15vw,2.4rem)}
+#premios .step p,#gracias p{font-size:clamp(1rem,min(1.37vw,2.55vh),1.4rem);line-height:1.5;max-width:43ch;text-wrap:pretty}
+#premios .step p{color:#f1e6ff}
+#premios .vis{height:min(80vh,45vw);display:grid;place-items:center}
+#premios .award-art,#gracias .gr-heart{position:absolute;width:100%;height:100%;overflow:visible}
+#premios .pr-medal{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#premios .pr-medal use,#premios .pr-medal circle{transition:fill .45s}
+#premios.s-1 .pr-medal{transform:rotate(40deg)}
+#premios.s-2 .pr-medal{transform:rotate(80deg)}
+#premios.s-3 .pr-medal{transform:rotate(120deg)}
+#premios.s-4 .pr-medal{transform:rotate(160deg)}
+#premios.s-5 .pr-medal{transform:rotate(200deg)}
+#premios .group{position:absolute;inset:0 -2%;display:flex;align-items:center;justify-content:center;transition:opacity .2s,scale .3s}
+#premios .g{margin:0 -1.4%;min-width:0}
+#premios .g img{display:block;width:100%;filter:drop-shadow(5px 6px 0 #100d24)}
+#premios.s-1 .group{opacity:0;scale:.9}
+#premios .solo{
+  position:absolute;inset:0;
+  opacity:0;scale:.9;rotate:-5deg;
+  transition:opacity .15s,rotate .2s,scale .2s;
+}
+#premios.s-1:not(.s-2) .p1,
+#premios.s-2:not(.s-3) .p2,
+#premios.s-3:not(.s-4) .p3,
+#premios.s-4:not(.s-5) .p4,
+#premios.s-5 .p5{
+  opacity:1;scale:1;rotate:0deg;
+  transition:opacity .26s .14s,rotate .55s .14s,scale .55s .14s cubic-bezier(.24,1.6,.5,1);
+}
+#premios .solo img,#gracias .mari img{position:relative;display:block;height:100%;margin:auto;filter:drop-shadow(7px 9px 0 #100d24)}
+#premios .note{
+  position:absolute;bottom:3%;left:50%;translate:-50%;rotate:-4deg;
+  font:900 clamp(.8rem,1vw,1.1rem) var(--sans);letter-spacing:-.025em;text-align:center;
+  width:max-content;max-width:100%;padding:.5em .9em;box-shadow:4px 5px var(--ink);
+  background:#ffce42;color:var(--ink);
+}
+
+/* Gracias · corazón en capas y firma */
+#gracias{color:#100d24;background:#fff1d5;padding:10vh 8vw}
+#gracias .gr-grid{width:min(100%,1400px);display:grid;grid-template-columns:46% 1fr;align-items:center;gap:4vw}
+#gracias .gr-copy{min-width:0}
+#gracias .mari{position:relative;height:min(68vh,40vw);display:grid;place-items:center}
+#gracias .mari img{position:absolute}
+#gracias .gr-heart{rotate:-10deg;scale:1.1}
+#gracias .kicker{color:#5023b9}
+#gracias h2{display:inline-block;font-size:clamp(2.5rem,6.3vw,6.3rem);letter-spacing:-.05em;margin:.18em 0 .2em}
+#gracias h2 span{display:block;font-size:1.08em;color:#622aea}
+#gracias h2 svg{display:block;width:100%;margin-top:.03em}
+
+/* Las animaciones de entrada se vuelven a activar al volver a un retrato. */
+@media (prefers-reduced-motion:no-preference){
+  #premios.pr-on:not(.s-1) .g{animation:pr-pop .55s calc(var(--i) * .075s) cubic-bezier(.2,.85,.26,1.25) both}
+  #premios.pr-on .pr-confetti{animation:pr-drift 3s ease-in-out infinite alternate}
+  #premios .step.active h2{animation:pr-pop .52s .15s cubic-bezier(.2,.85,.26,1.2) both}
+  #premios .step.active p{animation:stepIn .48s .26s ease-out both}
+  #premios .step.active .hand{animation:pr-ink .55s .17s both}
+  #premios.s-1:not(.s-2) .note{animation:pr-pop .5s .4s both}
+  #gracias.inview .gr-echo{animation:pr-pop .7s cubic-bezier(.2,.85,.26,1.35) both}
+  #gracias.inview .mari img{animation:pr-pop .6s .2s cubic-bezier(.2,.85,.26,1.2) both}
+  #gracias.inview h2 path{stroke-dasharray:1;animation:pr-line .6s .6s both}
+}
+@keyframes pr-pop{from{opacity:0;transform:translateY(30px) rotate(-6deg) scale(.75)}}
+@keyframes pr-ink{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+@keyframes pr-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pr-drift{to{transform:scale(1.08) rotate(4deg)}}
+@media (max-width:860px) and (orientation:portrait){
+  #premios .pin{
+    grid-template-columns:1fr;
+    grid-template-rows:min(40vh,91vw) 1fr;
+    align-items:stretch;
+    padding:7vh 6vw 68px;
+    gap:2vh;
+    background:radial-gradient(ellipse at 50% 25%,#47158c,transparent 65%),#180d36;
+  }
+  #premios .vis{height:100%}
+  #premios .group{width:min(100%,65vh);margin:auto}
+  #premios .copy{min-height:0;height:auto}
+  #premios .step{gap:1.25vh;align-items:center;text-align:center;justify-content:center}
+  #premios .step h2{font-size:min(11.1vw,6.8vh)}
+  #premios .step[data-i="0"] h2{font-size:min(9vw,5.3vh)}
+  #premios .step .cat,#premios .step .thx{font-size:clamp(1.1rem,3.3vh,1.9rem)}
+  #premios .step p,#gracias p{font-size:clamp(.85rem,min(4.1vw,2.2vh),1.2rem);line-height:1.4;text-wrap:balance}
+  #gracias{padding:8vh 6vw 76px}
+  #gracias .gr-grid{grid-template-columns:1fr;text-align:center;gap:4vh}
+  #gracias .mari{height:min(37vh,72vw)}
+  #gracias h2{font-size:min(12vw,7.7vh)}
+  #gracias p{margin:auto}
+}
+@media (max-width:860px) and (orientation:landscape),(max-height:560px) and (orientation:landscape){
+  #premios .pin{grid-template-columns:51% 1fr;grid-template-rows:1fr;align-items:center;padding:50px 5vw 60px}
+  #premios .copy{height:100%;min-height:0}
+  #premios .vis{order:0;height:74vh}
+  #premios .step{justify-content:center;gap:1.6vh}
+  #premios .step h2,#premios .step[data-i="0"] h2{font-size:min(5.2vw,8.8vh)}
+  #premios .step .cat,#premios .step .thx{font-size:5.5vh}
+  #premios .step p,#gracias p{font-size:clamp(.75rem,3.6vh,1rem);line-height:1.3}
+  #gracias{padding:48px 6vw 64px}
+  #gracias h2{font-size:min(6.6vw,12vh)}
+}
+@media (max-width:480px) and (max-height:670px){
+  #premios .pin{grid-template-rows:33vh 1fr}
+  #premios .group{width:min(100%,54vh)}
+  #premios .step{gap:6px}
+  #premios .step p{line-height:1.3}
+  #gracias .mari{height:31vh}
+}
+@media print{
+  #premios .vis,#premios .steps-dots{display:none}
+  #premios .pin{background:none}
+  #premios .copy{height:auto}
+  #premios .step{visibility:visible;break-inside:avoid}
+  #premios .step *{color:#100d24!important;text-shadow:none!important;animation:none!important}
+}

@@ -1,0 +1,134 @@
+/* Las metas, la red de coordinaciones y el calendario comparten tres tintas. */
+:is(#objetivos,#coords,#ritmo) {
+  --lemon:#ffce42;
+  --gum:#ff65b4;
+  --aqua:#72f9ce;
+  --night:#100d24;
+  --violet:#a491ff;
+  padding-block:max(76px,10vh);
+  color:#fcf9ff;
+  background:radial-gradient(ellipse at var(--origin),var(--wash),transparent 67%);
+}
+#objetivos{--origin:0% 50%;--wash:#4a1aad88}
+#coords{--origin:80% 50%;--wash:#403ac8a3}
+#ritmo{--origin:50% 50%;--wash:#680f7280}
+:is(#objetivos,#coords,#ritmo) .kicker{color:var(--aqua);margin-bottom:14px}
+:is(.obj-wrap,.coord-wrap,.ritmo-wrap){width:min(100%,1280px);min-width:0}
+:is(.obj-wrap,.coord-wrap){display:grid;align-items:center;grid-template-columns:39% 55%;gap:6%}
+:is(.obj-head,.coords-copy,.ritmo-wrap) p{margin-top:18px;line-height:1.5;color:#e5def8;text-wrap:pretty}
+:is(.obj-head,.coords-copy,.ritmo-wrap) h2{letter-spacing:-.06em;line-height:1}
+
+/* Afiche de metas */
+.obj-head h2{font-size:clamp(2.15rem,4vw,3.8rem)}
+.obj-head h2 span{display:inline-block;rotate:-6deg;color:var(--lemon);text-shadow:.04em .06em #eb367b}
+.obj-people{margin-top:clamp(16px,3vh,38px)}
+.picto{display:block;width:min(100%,52vh,420px)}
+.goal-face{--eyes:var(--night);fill:currentColor}
+.picto>g:nth-last-child(-n+5) .goal-face{--eyes:currentColor}
+.picto>g:nth-last-child(-n+5) .goal-face use:first-child{fill:none;stroke:currentColor;stroke-width:2}
+.obj-big{display:flex;gap:18px;align-items:center;margin-top:18px}
+.obj-big b,.obj-nums b{font-weight:900;letter-spacing:-.07em;line-height:1}
+.obj-big b{font-size:clamp(3rem,5.8vw,5.5rem);color:var(--lemon);white-space:nowrap}
+.obj-big span{font-size:clamp(.9rem,1.15vw,1.1rem);font-weight:700;line-height:1.3;max-width:20ch}
+.obj-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%}
+.obj-nums div{border-top:1px solid #e8dfff52;padding:clamp(10px,1.7vh,22px) 0;transition-duration:.5s}
+.obj-nums b{display:block;margin-bottom:5px;font-size:clamp(2.35rem,min(4.6vw,7.2vh),4.8rem)}
+.obj-nums span{font-size:clamp(.88rem,1.07vw,1.05rem);line-height:1.35;display:block;text-wrap:pretty}
+.obj-nums div:nth-child(4n+1) b{color:var(--gum)}
+.obj-nums div:nth-child(4n+2) b{color:var(--lemon)}
+.obj-nums div:nth-child(4n+3) b{color:var(--aqua)}
+.obj-nums div:nth-child(4n+4) b{color:var(--violet)}
+.obj-nums div:nth-child(n+3){transition-delay:.09s}
+.obj-nums div:nth-child(n+5){transition-delay:.18s}
+.obj-nums div:nth-child(n+7){transition-delay:.27s}
+
+/* Las ramas se dibujan por debajo de los nombres, siempre en posiciones fijas. */
+.coords-copy h2{font-size:clamp(2rem,3.75vw,3.55rem)}
+.coords-copy h2 b{display:block;font-size:3.5em;line-height:.96;color:var(--lemon);text-shadow:.035em .03em #ff458e,.065em .06em #6943fe}
+.coords-copy h2 .hand{display:inline-block;rotate:-6deg;font-size:1.6em;color:var(--aqua)}
+.coords-copy p{max-width:40ch}
+.orbit{position:relative;width:min(100%,78vh);margin-inline:auto;aspect-ratio:500/450;container-type:inline-size}
+.orbit>svg{width:100%;height:100%;color:#7464fa}
+.orbit-loop{stroke:#bdb8ff73;stroke-width:1.6}
+.orbit .core,.orbit .node{
+  position:absolute;left:var(--x,50%);top:var(--y,50%);translate:-50% -50%;
+  font-weight:900;line-height:1.05;text-align:center;letter-spacing:-.025em
+}
+.orbit .core{
+  background:var(--lemon);border-radius:50%;width:26%;aspect-ratio:1;
+  display:grid;place-items:center;color:var(--night);font-size:4.1cqw;rotate:-7deg;
+  box-shadow:0 0 0 .8cqw var(--night),0 0 0 1.5cqw var(--gum),0 0 0 2.2cqw var(--night),0 0 0 2.8cqw #855aff
+}
+.orbit .node{font-size:max(11px,3cqw);text-shadow:0 1px 5px #060518}
+.orbit .node small{display:block;font-size:max(10px,2.55cqw);margin-top:3px;white-space:nowrap;font-weight:700;color:var(--aqua)}
+.orbit .node svg{width:10.8cqw;aspect-ratio:1;padding:2cqw;display:block;background:var(--tone);margin:0 auto 1cqw;border-radius:50%;fill:none;stroke:var(--night);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.orbit .node:nth-of-type(2){--y:10%;--tone:var(--aqua);--i:0}
+.orbit .node:nth-of-type(3){--x:84%;--y:26%;--tone:var(--aqua);--i:1}
+.orbit .node:nth-of-type(4){--x:86%;--y:62%;--tone:var(--aqua);--i:2}
+.orbit .node:nth-of-type(5){--x:68%;--y:89%;--tone:var(--gum);--i:3}
+.orbit .node:nth-of-type(6){--x:32%;--y:89%;--tone:var(--violet);--i:4}
+.orbit .node:nth-of-type(7){--x:12%;--y:62%;--tone:var(--gum);--i:5}
+.orbit .node:nth-of-type(8){--x:16%;--y:26%;--tone:var(--violet);--i:6}
+
+/* Un ecualizador para las semanas y reuniones de cada mes. */
+.ritmo-wrap h2{font-size:clamp(2.6rem,6.2vw,6rem)}
+.ritmo-wrap h2 span{color:var(--gum)}
+.months{display:grid;grid-template-columns:repeat(14,1fr);gap:1%;margin:5vh 0 4vh}
+.mo{display:grid;justify-items:center;gap:.25rem;font-weight:900;font-size:clamp(.8rem,1.3vw,1.1rem)}
+.mo small{color:#d9d3ef;font-weight:700}
+.beats{display:flex;width:95%;height:clamp(76px,15vh,180px);justify-content:space-evenly;align-items:center}
+.beats i{height:var(--height,45%);width:18%;background:var(--aqua);border-radius:99px}
+.beats i:nth-child(2){--height:80%;--offset:1}
+.beats i:nth-child(3){--height:65%;--offset:2}
+.beats i:nth-child(4){--height:30%;--offset:3}
+.mo:nth-child(2n) .beats{transform:scaleY(.64) scaleX(-1)}
+.mo:nth-child(3n) .beats{transform:scaleY(1.21)}
+.mo:nth-child(5n) .beats{transform:scaleY(.72)}
+.meet,.legend-r span::before{width:1.1rem;aspect-ratio:1;background:var(--gum);border-radius:50%}
+.meet{margin:10px 0}
+.final{color:var(--lemon)}
+.final .meet,.legend-r span:last-child::before{background:var(--lemon);border-radius:0;clip-path:polygon(50% 0%,61% 33%,95% 33%,68% 55%,79% 89%,50% 69%,21% 89%,32% 55%,5% 33%,39% 33%);scale:1.65}
+.legend-r{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4%;font-size:clamp(.88rem,1.15vw,1.1rem);font-weight:700;line-height:1.35}
+.legend-r span{display:flex;gap:12px;align-items:flex-start}
+.legend-r span::before{content:"";flex:none;margin-top:2px}
+.legend-r span:first-child::before{background:repeating-linear-gradient(90deg,var(--aqua) 0 18%,transparent 18% 28%);border-radius:0}
+.ritmo-wrap p{font-size:.9rem;max-width:85ch;margin-top:4vh;padding-left:16px;border-left:2px solid var(--violet)}
+
+@media(max-width:860px){
+  :is(.obj-wrap,.coord-wrap){grid-template-columns:minmax(0,1fr);gap:28px}
+  .obj-people{display:flex;align-items:center;gap:5%}
+  .picto{width:48%}
+  .obj-big{display:block;margin:0}
+  .obj-big b{display:block;margin-bottom:6px;font-size:clamp(2.65rem,10vw,4rem)}
+  .obj-big span{display:block;font-size:.82rem}
+  .coords-copy h2 b{display:inline-block;font-size:1.35em}
+  .coords-copy h2{font-size:min(7.7vw,3.5rem)}
+  .coords-copy p{max-width:unset}
+  .orbit{width:min(100%,470px)}
+  .months{grid-template-columns:repeat(7,1fr);gap:16px 1%;margin:24px 0}
+  .beats{height:58px}
+  .meet{margin:5px 0;width:.84rem}
+  .legend-r{grid-template-columns:1fr;gap:12px}
+  .ritmo-wrap p{margin-top:22px}
+}
+@media(max-width:540px){
+  :is(.obj-head,.coords-copy) p{font-size:.9rem}
+  .obj-head h2{font-size:9vw}
+  .obj-nums span{font-size:.82rem}
+  .obj-nums b{font-size:2rem}
+  .ritmo-wrap h2{font-size:10.2vw}
+  .ritmo-wrap p{font-size:.84rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .inview .goal-face{animation:turn-face .6s calc(.05s * var(--i)) cubic-bezier(.25,1.6,.45,1) both}
+  .inview .orbit .node{animation:goal-pop .55s calc(.12s + .08s * var(--i)) cubic-bezier(.25,1.35,.45,1) both}
+  .inview .spokes{stroke-dasharray:250;animation:draw-network 1s ease-out both}
+  .inview .orbit-loop{animation:orbit-dash 30s linear infinite}
+  .inview .mo{animation:goal-pop .55s calc(.045s * var(--i)) cubic-bezier(.25,1.4,.45,1) both}
+  .inview .beats i{animation:beat 1.6s calc((var(--i) + var(--offset,0)) * -.17s) ease-in-out 3}
+}
+@keyframes turn-face{from{transform:scale(.2) rotate(-65deg);opacity:0}}
+@keyframes goal-pop{from{opacity:0;scale:.65;transform:translateY(18px)}}
+@keyframes draw-network{from{stroke-dashoffset:250}}
+@keyframes orbit-dash{to{stroke-dashoffset:-560}}
+@keyframes beat{0%,100%{scale:1 1}30%{scale:1 .48}60%{scale:1 1.14}90%{scale:1 .78}}
