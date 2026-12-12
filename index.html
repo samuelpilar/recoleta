@@ -257,7 +257,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95}
   <div class="pin">
     <div class="copy">
       <div class="step" data-i="0"><span class="tag">Sending · 2022</span><h2>En 2022 viajaron <span class="gtext">16</span> participantes desde Recoleta.</h2><p>Cada punto es una persona que salió al mundo con AFS.</p></div>
-      <div class="step" data-i="1"><span class="tag">Sending · 2027</span><h2>Para 2027 tenemos <span style="color:var(--sun)">3</span>.</h2><p>Una disminución sostenida durante los últimos años.</p></div>
+      <div class="step" data-i="1"><span class="tag">Sending · 2027</span><h2>Para 2027 tenemos <span id="sending2027" style="color:var(--sun)">4</span>.</h2><p>Una disminución sostenida durante los últimos años.</p></div>
       <div class="step" data-i="2"><span class="tag">EWA 2026</span><h2>−61% interanual.</h2><p>5 participantes durante el período evaluado. Costó generar referidos, hacer charlas informativas y salir a reclutar.</p></div>
       <div class="step" data-i="3"><span class="tag">Mayo</span><h2>Ana tomó la coordinación.</h2><p>Sostuvimos las orientaciones locales y el acompañamiento de participantes.</p></div>
       <div class="step" data-i="4"><span class="tag">Septiembre · el giro</span><h2>Acá está nuestro mayor potencial.</h2><p>El equipo identificó a Sending como el área con más potencial para Recoleta: estamos en la Ciudad de Buenos Aires, rodeados de colegios e instituciones educativas.</p></div>
@@ -439,7 +439,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95}
       </svg>
       <div class="pinmark fade-up"><b>Estamos acá</b><span>Recoleta · diciembre 2026</span></div>
       <div class="quad q1 fade-up"><div class="k">Hosting</div><h3>Coordinación nueva, compromisos por delante</h3><p>Juan Bautista al frente. Familias para SH27 y NH27, con verano y poca disponibilidad de voluntarios en el medio.</p></div>
-      <div class="quad q2 fade-up"><div class="k">Sending</div><h3>3 participantes para 2027</h3><p>Ana al frente, junto a Maria Grazia en Comunidades Educativas. La prioridad del plan desde comienzos de 2027.</p></div>
+      <div class="quad q2 fade-up"><div class="k">Sending</div><h3>4 participantes para 2027</h3><p>Ana al frente, junto a Maria Grazia en Comunidades Educativas. La prioridad del plan desde comienzos de 2027.</p></div>
       <div class="quad q3 fade-up"><div class="k">Equipo</div><h3>Mucha rotación</h3><p>Necesitamos que cada persona encuentre un lugar acorde a sus intereses y su disponibilidad.</p></div>
       <div class="quad q4 fade-up"><div class="k">Liderazgo</div><h3>Sin presidencia, con responsabilidades concentradas</h3><p>Hay que construir un equipo de coordinadores que pueda organizar y acompañar.</p></div>
     </div>
@@ -726,7 +726,8 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 
 /* build visuals */
 const dots=$('#sending .dots');
-for(let i=0;i<16;i++){const d=document.createElement('i');d.className='dot '+(i<3?'keep':'lost');d.style.setProperty('--i',i);d.style.backgroundPosition=`${(i%8)*14}% ${Math.floor(i/8)*90}%`;dots.appendChild(d);}
+const participants2027=Number($('#sending2027').textContent);
+for(let i=0;i<16;i++){const d=document.createElement('i');d.className='dot '+(i<participants2027?'keep':'lost');d.style.setProperty('--i',i);d.style.backgroundPosition=`${(i%8)*14}% ${Math.floor(i/8)*90}%`;dots.appendChild(d);}
 // Diez caras llenas y cinco delineadas representan el rango de la meta.
 const picto=$('#objetivos .picto');
 const faces=['happy','wink','shades'];
